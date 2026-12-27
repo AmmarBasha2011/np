@@ -130,6 +130,8 @@ export default function prerequisiteTasks(input, package_, options, {packageMana
 				const ignoreScripts = packageManager.ignoreScriptsCli
 					? await npm.isIgnoreScriptsEnabled(rootDirectory, packageManager.ignoreScriptsCli)
 					: false;
+				// The publish step needs the same answer: with `ignore-scripts` on, `npm` skips the package's own pack lifecycle scripts, so a publish can ship a stale `dist`. Only `npm` is affected and only it takes the flag this way.
+				options.ignoreScripts = packageManager.id === 'npm' && ignoreScripts;
 				await npm.verifyPackageEntryPoints(package_, rootDirectory, {
 					ignoreScripts,
 					ignoreScriptsConfigFile: packageManager.ignoreScriptsConfigFile,

@@ -20,6 +20,11 @@ export const getPackagePublishArguments = options => {
 		arguments_.push('--provenance');
 	}
 
+	// `npm` 11+ skips the package's own pack lifecycle scripts (prepare, prepack, prepublishOnly) when `ignore-scripts` is enabled, so a repeat release can publish a stale `dist`. Run them for this command only; install still follows the user's setting.
+	if (options.ignoreScripts) {
+		arguments_.push('--ignore-scripts=false');
+	}
+
 	return arguments_;
 };
 

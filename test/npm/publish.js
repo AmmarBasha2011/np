@@ -38,6 +38,13 @@ test('options.provenance', () => {
 	);
 });
 
+test('options.ignoreScripts', () => {
+	assert.deepEqual(
+		getPackagePublishArguments({ignoreScripts: true}),
+		['publish', '--ignore-scripts=false'],
+	);
+});
+
 test('options.stage', () => {
 	assert.deepEqual(
 		getPackagePublishArguments({stage: true}),
